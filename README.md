@@ -66,3 +66,16 @@ Defina `API_KEY` nas variáveis de ambiente do serviço.
 - `GET /health`
 - `POST /classificar` — `{"texto": "..."}`
 - `POST /classificar/lote` — `{"textos": ["...", "..."]}` (máx. 50)
+
+## Deploy no Render com o modelo no Hugging Face
+
+O modelo não vai no GitHub. A API baixa de `HF_MODEL_REPO` ao iniciar.
+O repositório precisa conter `model.safetensors`, `config.json`, `tokenizer_config.json`,
+`inferencia.json` e os arquivos do tokenizer (vocab.txt etc.), todos na raiz.
+
+Variáveis de ambiente no Render:
+- `HF_MODEL_REPO` = `danielddo/TogetHER-RN`
+- `HF_TOKEN` = só se o repositório for privado
+- `API_KEY` = chave para proteger a API
+
+Crie um Web Service com Docker apontando para o repositório do GitHub.

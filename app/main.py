@@ -12,7 +12,22 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-MODEL_DIR = Path(os.environ.get("MODEL_DIR", "./model")).resolve()
+HF_MODEL_REPO = os.environ.get("HF_MODEL_REPO", "")  # ex.: danielddo/TogetHER-RN
+HF_TOKEN = os.environ.get("HF_TOKEN") or None  # só para repositório privado
+HF_REVISION = os.environ.get("HF_REVISION") or None  # commit/tag para fixar a versão
+
+
+def resolve_model_dir() -> Path:
+    """Baixa do Hugging Face se HF_MODEL_REPO estiver definido; senão usa MODEL_DIR local."""
+    if HF_MODEL_REPO:
+        from huggingface_hub import snapshot_download
+
+        return Path(
+            snapshot_download(repo_id=HF_MODEL_REPO, token=HF_TOKEN, revision=HF_REVISION)
+        ).resolve()
+    return Path(os.environ.get("MODEL_DIR", "./model")).resolve()
+
+
 API_KEY = os.environ.get("API_KEY", "")  # vazio = sem autenticação
 MAX_BATCH = int(os.environ.get("MAX_BATCH", "50"))
 
@@ -22,6 +37,7 @@ LOCK = threading.Lock()
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    MODEL_DIR = resolve_model_dir()
     info_path = MODEL_DIR / "inferencia.json"
     if not info_path.is_file():
         raise RuntimeError(
