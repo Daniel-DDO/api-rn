@@ -1,0 +1,19 @@
+{
+  "toxicity_output_index": 0,
+  "score_after_finetuning": "raw_output selecionado",
+  "positive_if": "score >= threshold",
+  "etapa": "dominio_urbano",
+  "epoch": 3,
+  "threshold": -2.5084922313690186,
+  "criterio_selecao": "macro_f1",
+  "protocolo": "together_v5_direto",
+  "modelo": "bertimbau",
+  "modelo_original": {
+    "model_id": "Polygl0t/portuguese-bertimbau-toxicity-classifier",
+    "revision": "69bbd3a8b148eb61571c955dfd793f65fe9b31bf",
+    "original_score": "raw_output + 1; regressão nominal 1–5"
+  },
+  "dados_dominio_sinteticos": true,
+  "max_length": 256,
+  "sha256_treino": "15d6e96e5819753913305d0373e660617afa36d3e6e8a4a18000eaedec941a46"
+}
