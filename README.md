@@ -1,6 +1,6 @@
 # API de toxicidade · TogetHER
 
-Serve o checkpoint ajustado (BERTimbau ou Detoxify V5) via FastAPI.
+Serve o checkpoint ajustado via FastAPI.
 
 ## 1. Colocar o modelo
 
@@ -30,7 +30,6 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 $env:MODEL_DIR = ".\model"
-$env:API_KEY = "troque-esta-chave"   # opcional
 uvicorn app.main:app --port 8000
 ```
 
@@ -58,24 +57,17 @@ docker build -t together-api .
 docker run -p 8000:8000 -e API_KEY=sua-chave together-api
 ```
 
-Funciona em Render, Railway, Fly.io, Cloud Run etc. (o modelo tem ~400–700 MB; escolha um plano com pelo menos 2 GB de RAM).
-Defina `API_KEY` nas variáveis de ambiente do serviço.
-
 ## Endpoints
 
 - `GET /health`
 - `POST /classificar` — `{"texto": "..."}`
 - `POST /classificar/lote` — `{"textos": ["...", "..."]}` (máx. 50)
 
-## Deploy no Render com o modelo no Hugging Face
+## Deploy com o modelo no Hugging Face
 
 O modelo não vai no GitHub. A API baixa de `HF_MODEL_REPO` ao iniciar.
 O repositório precisa conter `model.safetensors`, `config.json`, `tokenizer_config.json`,
 `inferencia.json` e os arquivos do tokenizer (vocab.txt etc.), todos na raiz.
 
-Variáveis de ambiente no Render:
+Variáveis de ambiente:
 - `HF_MODEL_REPO` = `danielddo/TogetHER-RN`
-- `HF_TOKEN` = só se o repositório for privado
-- `API_KEY` = chave para proteger a API
-
-Crie um Web Service com Docker apontando para o repositório do GitHub.

@@ -1,4 +1,3 @@
-"""API de classificação de toxicidade do TogetHER (BERTimbau ou Detoxify ajustado, V5)."""
 import hmac
 import json
 import math
@@ -12,9 +11,9 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-HF_MODEL_REPO = os.environ.get("HF_MODEL_REPO", "")  # ex.: danielddo/TogetHER-RN
-HF_TOKEN = os.environ.get("HF_TOKEN") or None  # só para repositório privado
-HF_REVISION = os.environ.get("HF_REVISION") or None  # commit/tag para fixar a versão
+HF_MODEL_REPO = os.environ.get("HF_MODEL_REPO", "")  
+HF_TOKEN = os.environ.get("HF_TOKEN") or None  
+HF_REVISION = os.environ.get("HF_REVISION") or None  
 
 
 def resolve_model_dir() -> Path:
@@ -28,7 +27,7 @@ def resolve_model_dir() -> Path:
     return Path(os.environ.get("MODEL_DIR", "./model")).resolve()
 
 
-API_KEY = os.environ.get("API_KEY", "")  # vazio = sem autenticação
+API_KEY = os.environ.get("API_KEY", "")  
 MAX_BATCH = int(os.environ.get("MAX_BATCH", "50"))
 
 STATE: dict = {}
@@ -86,7 +85,6 @@ def classificar(texto: str) -> dict:
     if not texto.strip():
         raise HTTPException(status_code=422, detail="O relato está vazio.")
     tok, model, device = STATE["tokenizer"], STATE["model"], STATE["device"]
-    # Não truncar: relato acima do limite é rejeitado, como no treinamento/avaliação.
     feats = tok(texto, truncation=False, return_tensors="pt")
     n = feats["input_ids"].shape[1]
     if n > STATE["max_length"]:
@@ -104,7 +102,7 @@ def classificar(texto: str) -> dict:
         "toxico": toxico,
         "rotulo": int(toxico),
         "classificacao": "toxico" if toxico else "nao_toxico",
-        "escore_bruto": score,  # logit; não é probabilidade
+        "escore_bruto": score, 
         "limiar": STATE["threshold"],
         "tokens": n,
     }
