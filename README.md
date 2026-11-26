@@ -1,5 +1,12 @@
 # API de toxicidade · TogetHER
 
+```
+Álvaro Ribeiro
+Daniel Dionísio
+
+Disciplina de Redes Neurais 2026.2 - UFRPE
+```
+
 API de inferência que classifica a toxicidade de relatos em português antes da publicação no mapa do **TogetHER**, aplicativo de segurança urbana voltado a mulheres.
 
 O modelo usado é o **BERTimbau V4**, ajustado (*fine-tuning*) em uma base própria de relatos de segurança urbana. A API recebe o texto do relato, calcula o escore do modelo e compara com um limiar validado. O resultado diz se o relato é tóxico (`1`) ou não tóxico (`0`). A API foi pensada para ser privada e chamada pelo backend (Spring Boot) no fluxo de relatos.
